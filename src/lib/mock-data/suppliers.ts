@@ -46,6 +46,7 @@ interface ModeScores {
 }
 
 const matrix = generated.matrix as MatrixEntry[];
+export const mockSupplierIds = matrix.map((entry) => entry.manufacturer_id);
 const modes = generated.modes as Record<ScenarioMode, { suppliers: Record<string, ModeScores> }>;
 
 export function mockModeScores(mode: ScenarioMode, manufacturerId: string): ModeScores {

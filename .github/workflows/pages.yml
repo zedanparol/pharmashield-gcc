@@ -1,0 +1,51 @@
+name: Publish website
+
+# Builds the demo-data version and publishes it to https://zedanparol.github.io/pharmashield-gcc/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: website
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the static site
+        run: npm run build
+        env:
+          GITHUB_PAGES: "true"
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Add the root redirect
+        run: |
+          touch out/.nojekyll
+          echo '<!doctype html><meta charset="utf-8"><title>PharmaShield GCC</title><meta http-equiv="refresh" content="0; url=./dashboard/"><a href="./dashboard/">Open PharmaShield GCC</a>' > out/index.html
+      - name: Publish to the gh-pages branch
+        run: |
+          cd out
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Publish ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Ask GitHub Pages to rebuild
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

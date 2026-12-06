@@ -10,6 +10,9 @@ exists, every module runs on clearly labelled demonstration data.
 
 > University research prototype. Not for clinical or procurement use.
 
+**Live demo (demonstration data):** <https://zedanparol.github.io/pharmashield-gcc/>
+Published by `.github/workflows/pages.yml` on every push to `main`.
+
 ---
 
 ## Status
