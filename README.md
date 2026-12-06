@@ -15,6 +15,50 @@ Published by `.github/workflows/pages.yml` on every push to `main`.
 
 ---
 
+## Overview, screenshots and guide
+
+*Next.js · TypeScript · University prototype · Demonstration data*
+
+A decision-support workspace that helps a hospital buying group choose and split orders of a cancer drug (Carboplatin injection) across suppliers, while watching shortage and supply-chain risk.
+
+![PharmaShield executive overview](docs/screenshots/pharma-dashboard.jpg)  
+Executive overview: headline answer, six key numbers, a supply-network map and priority shortage alerts.
+
+![PharmaShield crisis simulator](docs/screenshots/pharma-simulator.jpg)  
+Crisis simulator: switch between Normal, Hormuz Crisis and Cost Focus modes and see how the ranking changes.
+
+![PharmaShield supplier intelligence](docs/screenshots/pharma-suppliers.jpg)  
+Supplier intelligence: scorecard with a score for each manufacturer.
+
+![PharmaShield shortage intelligence](docs/screenshots/pharma-shortages.jpg)  
+Shortage intelligence: severity levels, alert monitor and trend.
+
+### What it does
+
+- Scores ten manufacturers on five risk dimensions and ranks them with TOPSIS, a standard multi-criteria method.
+- Proposes how to split 10,000 vials a month across suppliers, with a cap on any single supplier.
+- Tracks shortage alerts and shows the Gulf supply routes at risk.
+- Keeps an approval queue and audit log for every change.
+
+### How to use it
+
+1. Open the site and press **Continue with demo account**.
+2. Read the Overview for the current answer and alerts.
+3. Open **Crisis Simulator** and switch modes to see a disruption's effect.
+4. Open **Order Allocation** to see the suggested split and its cost.
+5. Use **Audit Trail** to approve or reject changes.
+
+### Why it helps
+
+- Shows why a supplier ranks where it does, not just a number.
+- Lets a buyer test a Gulf shipping crisis before it happens.
+- Makes a dual-source plan visible, so a single failure does not stop supply.
+- Records who approved what.
+
+> **Note.** All figures are demonstration data, labelled as such on screen. There is no backend and no real sign-in yet. The project says it is not for clinical or procurement use.
+
+**Live site:** https://zedanparol.github.io/pharmashield-gcc/
+
 ## Status
 
 | Area | State |
